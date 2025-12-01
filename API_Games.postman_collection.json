@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "API de Games",
+    "description": "Coleção de requisições para testar a API de Games",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Criar Game",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"The Legend of Zelda: Breath of the Wild\",\n  \"genero\": \"Ação-Aventura\",\n  \"plataforma\": \"Nintendo Switch\",\n  \"lancamento\": 2017\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/games",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "games"]
+        }
+      }
+    },
+    {
+      "name": "Listar Todos os Games",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/games",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "games"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Game por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/games/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "games", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "SUBSTITUA_PELO_ID_DO_GAME"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Atualizar Game",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"The Legend of Zelda: Tears of the Kingdom\",\n  \"genero\": \"Ação-Aventura\",\n  \"plataforma\": \"Nintendo Switch\",\n  \"lancamento\": 2023\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/games/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "games", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "SUBSTITUA_PELO_ID_DO_GAME"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Deletar Game",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/games/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "games", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "SUBSTITUA_PELO_ID_DO_GAME"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Teste de Erro - ID Inválido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/games/invalid-id-123",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "games", "invalid-id-123"]
+        }
+      }
+    },
+    {
+      "name": "Teste de Erro - Validação",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"G\",\n  \"genero\": \"\",\n  \"lancamento\": 1900\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/games",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "games"]
+        }
+      }
+    }
+  ]
+}
